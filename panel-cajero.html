@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Público - Panel Administrativo</title>
+    <link rel="stylesheet" href="estilos-banca.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h2>Banco<span>Público</span></h2>
+        </div>
+        <button class="menu-toggle" id="menu-btn">☰</button>
+        <nav class="nav" id="nav-menu">
+            <a href="index.html">Inicio</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="panel-cajero.html" class="active">Panel Cajero</a>
+            <button class="btn-banca" id="banca-btn">Banca en Línea</button>
+        </nav>
+    </header>
+
+    <section class="page-title">
+        <h1>Consola del Operador / Cajero</h1>
+        <p>Módulo gubernamental para la gestión de usuarios y aprobación de solicitudes.</p>
+    </section>
+
+    <!-- Interfaz de Administración Principal -->
+    <section class="services-list">
+        <div class="service-item">
+            <h3>Panel de Control de Clientes</h3>
+            <p style="margin-bottom: 15px; color:#666;">Simula la atención en taquilla física.</p>
+            
+            <div id="cajero-alert" class="alert-banner hidden"></div>
+
+            <div class="dash-grid" style="margin-top: 20px;">
+                <!-- Acción 1: Registrar o Buscar Usuario -->
+                <div class="dash-section">
+                    <h4>Asignar Subsidios / Modificar Saldo</h4>
+                    <form id="cajero-action-form">
+                        <input type="text" id="cajero-user" placeholder="Nombre del Ciudadano" required class="input-sm">
+                        <input type="number" id="cajero-amount" placeholder="Monto a Inyectar ($)" required class="input-sm">
+                        <button type="submit" class="btn-submit sm">Aplicar Operación Directa</button>
+                    </form>
+                </div>
+
+                <!-- Acción 2: Base de Datos de Cuentas del Estado -->
+                <div class="dash-section">
+                    <h4>Estado del Sistema de Cuentas</h4>
+                    <ul class="transaction-list">
+                        <li><span>Fondo de Reserva Nacional</span> <span class="txt-green">$5,000,000.00</span></li>
+                        <li><span>Usuario Demostración</span> <span class="txt-green" id="cajero-balance-view">$1,450.00</span></li>
+                        <li><span>Auditoría Gubernamental</span> <span class="txt-green">Activa (OK)</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cuadro modal replicado para no romper la navegación global -->
+    <div class="modal" id="banca-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-modal">&times;</button>
+            <div id="system-alert" class="alert-banner hidden"></div>
+            <div id="login-view">
+                <h2>Acceso Ciudadano</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <input type="text" id="username" placeholder="Usuario" required class="input-sm">
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" placeholder="Contraseña" required class="input-sm">
+                        <div id="pass-validator" class="pass-hint">Debe tener al menos 8 caracteres, 1 número y 1 mayúscula.</div>
+                    </div>
+                    <button type="submit" class="btn-submit" id="login-submit-btn" disabled>Ingresar Seguro</button>
+                </form>
+            </div>
+            <div id="dashboard-view" class="hidden">
+                <div class="dash-header"><h3>Bienvenido/a</h3></div>
+                <div class="balance-card"><h2 id="account-balance">$1,450.00</h2></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Banco Público. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

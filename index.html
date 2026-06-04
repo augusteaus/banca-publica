@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Público - Inicio</title>
+    <link rel="stylesheet" href="estilos-banca.css">
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header class="header">
+        <div class="logo">
+            <h2>Banco<span>Público</span></h2>
+        </div>
+        <button class="menu-toggle" id="menu-btn">☰</button>
+        <nav class="nav" id="nav-menu">
+            <a href="index.html" class="active">Inicio</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="panel-cajero.html">Panel Cajero</a>
+            <button class="btn-banca" id="banca-btn">Banca en Línea</button>
+        </nav>
+    </header>
+
+    <!-- Héroe -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tu futuro financiero, respaldado por el Estado</h1>
+            <p>Soluciones bancarias seguras, accesibles y transparentes para todos los ciudadanos.</p>
+            <button class="btn-primary" id="open-sim-btn">Simular Plazo Fijo</button>
+        </div>
+    </section>
+
+    <!-- Características -->
+    <section class="features">
+        <div class="card">
+            <h3>Cuentas de Ahorro</h3>
+            <p>Abre tu cuenta de forma 100% digital con cero costos.</p>
+        </div>
+        <div class="card">
+            <h3>Créditos Sociales</h3>
+            <p>Impulsamos tus proyectos con las tasas más bajas.</p>
+        </div>
+        <div class="card">
+            <h3>Seguridad Garantizada</h3>
+            <p>Tus fondos están protegidos por el fondo estatal.</p>
+        </div>
+    </section>
+
+    <!-- MODAL INTERACTIVO: BANCA EN LÍNEA -->
+    <div class="modal" id="banca-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-modal">&times;</button>
+            <div id="system-alert" class="alert-banner hidden"></div>
+
+            <!-- Vista 1: Login -->
+            <div id="login-view">
+                <h2>Acceso Ciudadano</h2>
+                <p class="modal-subtitle">Ingresa a tu cuenta de Banca Pública</p>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Documento de Identidad / Usuario</label>
+                        <input type="text" id="username" placeholder="Ej: 12345678" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Contraseña Digital</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                        <div id="pass-validator" class="pass-hint">Debe tener al menos 8 caracteres, 1 número y 1 mayúscula.</div>
+                    </div>
+                    <button type="submit" class="btn-submit" id="login-submit-btn" disabled>Ingresar Seguro</button>
+                </form>
+            </div>
+
+            <!-- Vista 2: Dashboard -->
+            <div id="dashboard-view" class="hidden">
+                <div class="dash-header">
+                    <h3>Bienvenido/a, <span id="user-display">Ciudadano</span></h3>
+                    <button id="logout-btn" class="btn-logout">Cerrar Sesión</button>
+                </div>
+                <div class="balance-card">
+                    <p>Saldo Disponible Total</p>
+                    <h2 id="account-balance">$1,450.00</h2>
+                </div>
+                <div class="dash-grid">
+                    <div class="dash-section">
+                        <h4>Últimos Movimientos</h4>
+                        <ul class="transaction-list" id="transaction-list">
+                            <li><span>Depósito Subsidio</span> <span class="txt-green">+$350.00</span></li>
+                            <li><span>Pago de Luz</span> <span class="txt-red">-$45.00</span></li>
+                        </ul>
+                    </div>
+                    <div class="dash-section">
+                        <h4>Transferencia Rápida</h4>
+                        <form id="transfer-form">
+                            <input type="text" id="dest-account" placeholder="Cuenta Destino" required class="input-sm">
+                            <input type="number" id="transfer-amount" placeholder="Monto ($)" required min="1" class="input-sm">
+                            <button type="submit" class="btn-submit sm">Transferir Fondos</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista 3: Recibo PDF -->
+            <div id="receipt-view" class="hidden">
+                <div class="receipt-box" id="receipt-print-area">
+                    <div class="receipt-logo">Banco<span>Público</span></div>
+                    <h3>Comprobante de Transferencia</h3>
+                    <p class="receipt-date">Generado el: <span id="r-date"></span></p>
+                    <hr>
+                    <div class="receipt-row"><strong>Origen:</strong> <span id="r-origin"></span></div>
+                    <div class="receipt-row"><strong>Destino:</strong> <span id="r-dest"></span></div>
+                    <div class="receipt-row"><strong>Monto enviado:</strong> <span id="r-amount" class="txt-red"></span></div>
+                    <div class="receipt-row"><strong>Estado:</strong> <span class="txt-green">Procesado con Éxito</span></div>
+                </div>
+                <button id="download-pdf-btn" class="btn-submit">Descargar Comprobante (Imprimir)</button>
+                <button id="back-dash-btn" class="btn-secondary">Volver al Panel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ADICIONAL: SIMULADOR DE PLAZO FIJO -->
+    <div class="modal" id="simulador-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-sim-modal">&times;</button>
+            <h2>Simulador de Plazo Fijo</h2>
+            <p class="modal-subtitle">Calcula el rendimiento de tu inversión estatal (Tasa: 4% anual)</p>
+            <form id="simulator-form">
+                <div class="form-group">
+                    <label>Monto a Invertir ($)</label>
+                    <input type="number" id="sim-amount" placeholder="Ej: 1000" min="100" required>
+                </div>
+                <div class="form-group">
+                    <label>Plazo (Días)</label>
+                    <select id="sim-days">
+                        <option value="30">30 días</option>
+                        <option value="90">90 días</option>
+                        <option value="180">180 días</option>
+                        <option value="365">365 días</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Calcular Rendimiento</button>
+            </form>
+            <div id="sim-results" class="hidden" style="margin-top: 20px; text-align: left; background: #eef2f5; padding: 15px; border-radius: 6px;">
+                <p><strong>Interés Ganado:</strong> <span id="res-interest" class="txt-green"></span></p>
+                <p><strong>Monto Total al Vencimiento:</strong> <span id="res-total"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Banco Público. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
